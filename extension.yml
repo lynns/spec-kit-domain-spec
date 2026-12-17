@@ -3,11 +3,11 @@ schema_version: "1.0"
 extension:
   id: domain-spec
   name: "Domain Spec Maintenance"
-  version: "0.1.0"
-  description: "Keeps canonical per-domain specs: read before specify/plan, updated after implement"
+  version: "0.2.0"
+  description: "Keeps canonical per-domain specs: read before specify/plan, updated after implement once the code conforms to the spec"
   author: "Jina Park"
-  repository: https://github.com/jinaparkdev/spec-kit-domain-spec
-  homepage: https://github.com/jinaparkdev/spec-kit-domain-spec
+  repository: https://github.com/lynns/spec-kit-domain-spec
+  homepage: https://github.com/lynns/spec-kit-domain-spec
   license: MIT
 
 requires:
@@ -25,7 +25,7 @@ provides:
       description: "Read the domain specs relevant to the current feature before specifying or planning"
     - name: speckit.domain-spec.update
       file: commands/speckit.domain-spec.update.md
-      description: "Fold the implemented feature into the canonical domain specs"
+      description: "Fold the implemented feature into the canonical domain specs, with the spec as the source of truth"
     - name: speckit.domain-spec.bootstrap
       file: commands/speckit.domain-spec.bootstrap.md
       description: "Scaffold the domain spec directory and consolidate existing feature specs into domain specs"
@@ -48,7 +48,7 @@ hooks:
   after_implement:
     command: speckit.domain-spec.update
     optional: false
-    description: "Update canonical domain specs with the implemented change"
+    description: "Check the code against the spec, then update canonical domain specs with the change"
 
 tags:
   - "documentation"

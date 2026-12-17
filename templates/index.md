@@ -5,7 +5,12 @@ here for the rules, data model and contracts that hold today.
 
 Feature spec directories (created by `/speckit-specify`) are change history.
 Read them to learn why a rule was set, not as the source of the current rule.
-When a feature spec and a domain spec disagree, the domain spec is right.
+When an older feature spec and a domain spec disagree, the domain spec is right.
+
+The spec is the source of truth, not the code. A feature's spec sets the rules
+for its change, and they are folded in here only once the code conforms to
+them. Code that disagrees with a spec is a defect to fix, or a reason to amend
+the spec deliberately; it is never a reason to rewrite the rule to match.
 
 ## Domains
 
@@ -36,16 +41,23 @@ Templates live in [`_templates/`](_templates/).
 
 ## Authoring Rules
 
-1. **The current code and its data are the source of truth.** Read the code
-   and the persisted data first. Feature specs supply intent, reasons and edge
-   cases.
+1. **The spec is the source of truth.** A rule comes from the feature spec (or
+   other change record) that set it. The code is evidence of whether that spec
+   was implemented, and it fills in only what no spec states.
 2. **Write only what is true now.** "Previously X" goes only in `history.md`.
+   A rule is true now when a spec states it and the code conforms to it.
 3. **Tag every rule with the feature that set it**, for example
-   `(003-loan-limits)`. Rules that predate every feature spec have no tag.
-   Changes made without a feature spec cite a commit or code path instead.
-4. **When a document and the code disagree, write the code.** Record the
-   difference under "Needs Confirmation" in `spec.md`, naming the document item
-   and the code location.
+   `(003-loan-limits)`. A rule that no spec states is taken from the code and
+   marked `(from code)`, followed by the feature whose change introduced it if
+   there is one, for example `(from code, 003-loan-limits)`. A marked rule
+   describes the code and binds nobody until a spec states it.
+4. **When a spec and the code disagree, do not write the code.** Stop, change
+   nothing here, and report the mismatch so the code is fixed or the spec is
+   amended. Every behaviour change needs a written change record first. The one
+   exception is the initial consolidation by `speckit.domain-spec.bootstrap`,
+   which takes a baseline from the existing code and records each difference
+   under "Needs Confirmation" in `spec.md`, naming the document item and the
+   code location.
 5. **Leave out**: user story priorities, one-off migration procedures, lists of
    class or function names, results of a particular run, and the contents of
    tasks/research/quickstart files.

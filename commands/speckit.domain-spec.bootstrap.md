@@ -10,6 +10,12 @@ the feature history. Run it once when adopting the extension, and again with a
 domain name whenever a `planned` domain is ready to be consolidated. This
 command is never run as a hook.
 
+This is the one place where the code wins over a spec. The initial
+consolidation takes a baseline of what the existing code does, because older
+feature specs cannot be trusted to describe it. From then on the spec is the
+source of truth: `speckit.domain-spec.update` folds in only what a spec states
+and the code conforms to.
+
 ## User Input
 
 ```text
@@ -74,12 +80,15 @@ For each domain to consolidate:
 
 1. Read every source feature listed for it in `index.md`, oldest first, and the
    code and data sources that implement it. Where features conflict, the newer
-   one wins; where the code and any spec conflict, the code wins.
+   one wins; where the code and any spec conflict, the code wins for this
+   baseline only, and the conflict is recorded (see below).
 2. Copy the templates from `<domains_dir>/_templates/` into
    `<domains_dir>/<domain>/` and fill them in:
    - `spec.md`: only rules that are true in the current code. Number rules
-     `R-001`, `R-002`, … within the domain. Tag each rule with its origin
-     (`rule_tag`); a rule that predates every feature spec has no tag.
+     `R-001`, `R-002`, … within the domain. Tag each rule a feature spec
+     states with its origin (`rule_tag`). Mark a rule that no feature spec
+     states with `(<labels.from_code>)`; in `data-model.md` and `contracts/`
+     tables put the marker in the meaning or definition cell.
    - `data-model.md`: only if the domain owns persisted data from
      `data_sources`.
    - `contracts/`: one file per interface the domain exposes (`api.md`,
@@ -90,6 +99,9 @@ For each domain to consolidate:
      into `## <labels.retired_rules>`.
    - Every gap between a spec, a `secondary_docs` entry and the code, and every
      intent the code cannot settle, goes into `## <labels.needs_confirmation>`.
+     These rows are the user's review list: each one is a place where the
+     baseline follows the code against a spec, to be decided by a later
+     feature spec.
 3. Rules owned by a `common_domains` entry go only in that domain; link to it
    from the others.
 4. Set the domain's status in `index.md` to `labels.status_consolidated`.
@@ -105,5 +117,6 @@ Do not edit feature directories, `README.md`, agent instruction files,
 
 Report in `<language>`: what was scaffolded, the approved domain map, the
 domains consolidated (rule counts, data model and contracts written), the
-`labels.needs_confirmation` rows recorded, and the domains still
+`labels.needs_confirmation` rows recorded, the number of rules marked
+`<labels.from_code>` per domain, and the domains still
 `labels.status_planned`.

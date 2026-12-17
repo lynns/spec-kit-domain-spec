@@ -12,13 +12,17 @@ language: English
 domains_dir: specs/_domains
 
 # Glob for the per-feature spec directories that /speckit-specify creates. These
-# are change history; the domain specs are the source of truth.
+# are change history; the domain specs are the source of truth. A feature's
+# spec sets the rules for its change, and the update command folds them into the
+# domain specs only once the code conforms to them.
 # Examples: "specs/[0-9][0-9][0-9]-*" (sequential), "specs/PROJ-*" (Jira keys).
 feature_dirs: "specs/[0-9][0-9][0-9]-*"
 
 # Other directories that record behaviour changes made outside /speckit-implement
 # (for example a bug-fix extension's working directories). The update command
-# accepts one of these as $ARGUMENTS. Leave empty if you have none.
+# accepts one of these as $ARGUMENTS, provided its documents state the intended
+# behaviour after the change; the update command refuses to run from a
+# description alone. Leave empty if you have none.
 extra_change_dirs: []
 #  - .specify/bugs/*
 
@@ -59,8 +63,9 @@ source_dirs: []
 #  - src/
 #  - web/
 
-# Secondary documents that may lag behind the code. The commands read them for
-# intent but record any disagreement with the code under "Needs Confirmation".
+# Secondary documents that may lag behind the code. They are not specs and never
+# override one. The commands read them for intent, and bootstrap records any
+# disagreement with the code under "Needs Confirmation".
 secondary_docs: []
 #  - docs/architecture.md
 
@@ -79,5 +84,7 @@ labels:
   needs_confirmation: "Needs Confirmation"
   retired_rules: "Retired Rules"
   decisions: "Decisions"
+  # Marker on a rule that no spec states and that was taken from the code.
+  from_code: "from code"
   status_consolidated: "consolidated"
   status_planned: "planned"

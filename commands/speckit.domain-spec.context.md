@@ -49,6 +49,13 @@ overrides an earlier one without editing it, so an older feature spec can state
 a rule that is no longer true. `<domains_dir>/` holds the current rules. When the
 two disagree, `<domains_dir>/` wins.
 
+The spec is the source of truth, not the code. The feature spec written after
+this command sets the rules for its change, and the `after_implement` update
+folds them into `<domains_dir>/` only once the code conforms. So the feature
+spec must state every rule it sets or changes; anything it leaves unstated is
+either kept from the current domain rules or taken from the code and marked
+`<labels.from_code>`.
+
 ## Steps
 
 1. Read `<domains_dir>/index.md`. It lists every domain, its scope, its status
@@ -68,9 +75,13 @@ two disagree, `<domains_dir>/` wins.
    newest first, and treat the newest feature as authoritative where they
    conflict.
 5. Read the `## <labels.needs_confirmation>` section of every chosen domain.
-   Those rows record known gaps between the code and older specs or
-   `secondary_docs`, and known suspected bugs. If the feature is about to rely
-   on, change or fix one of them, say so explicitly.
+   Those rows record open questions about intent: gaps between the code and
+   older specs or `secondary_docs` found at the initial consolidation, and
+   known suspected bugs. If the feature is about to rely on, change or fix one
+   of them, say so explicitly.
+6. Note every rule marked `<labels.from_code>` in the chosen domains that the
+   feature relies on or changes. A marked rule describes what the code does and
+   no spec has decided it.
 
 ## Output
 
@@ -80,11 +91,16 @@ Do not write files. Report to the caller in `<language>`:
 - The current rules from those domains that the feature must respect or will
   change, each with its domain and rule ID (for example `loan` R-006).
 - Any `labels.needs_confirmation` row the feature touches.
+- Any rule marked `<labels.from_code>` the feature relies on or changes, with
+  the advice to state it in the feature spec so that it becomes a decided rule.
 - Any older feature spec the user mentioned whose rule is no longer current, with
   the domain rule that replaced it.
 
 When this runs before `/speckit-specify`, the feature spec must include a
 `## <labels.affected_domains>` section listing the chosen domains, so the plan
 and the update hook can start from it. Add the section even if the spec template
-has no placeholder for it. When this runs before `/speckit-plan`, the plan's
+has no placeholder for it. The feature spec must also state every domain rule
+it changes, naming the rule ID, because the update hook treats a change to an
+existing rule that the feature spec does not state as a mismatch and stops.
+When this runs before `/speckit-plan`, the plan's
 Technical Context should cite the domain rules it depends on.

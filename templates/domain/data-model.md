@@ -6,6 +6,9 @@ Describe the data this domain owns as it exists now: the schema after every
 migration has run, or the keys of the files it reads and writes. Keep one of the
 two section shapes below per store and delete the other.
 
+A column, key or constraint that no spec states is taken from the code: put
+`(from code)` in its Meaning or Definition cell.
+
 ## Stores
 
 ### Table `[schema.table]`

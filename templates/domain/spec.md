@@ -15,8 +15,10 @@
 ## Rules
 
 Only rules that are true now. Each rule carries the tag of the feature that set
-or last changed it, for example `(012-loan-renewal)`. Rules that predate every
-feature spec have no tag.
+or last changed it, for example `(012-loan-renewal)`. A rule that no spec states
+is taken from the code and marked `(from code)`, for example
+`(from code, 012-loan-renewal)`; it describes the code and binds nobody until a
+spec states it.
 
 ### [Rule group]
 
@@ -42,8 +44,11 @@ Decisions whose reason is not obvious from the rules alone.
 
 ## Needs Confirmation
 
-Places where a spec or document disagrees with the code, or where the code alone
-cannot settle the intent. The rules above follow the code.
+Open questions about intent. Rows written at the initial consolidation record
+places where an older spec or document disagreed with the existing code; for
+those rows only, the rules above follow the code until a feature spec decides
+them. After that, a disagreement between a spec and the code is never recorded
+here: it blocks the update until the code is fixed or the spec is amended.
 
 | # | What | Spec / document | Code |
 |---|---|---|---|
